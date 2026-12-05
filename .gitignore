@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+*.token
+*.secret
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+# large local data (do not commit raw CO3D)
+data/co3d_subset/
+data/co3d/
+# model weights
+*.pth
+*.pt
+*.ckpt

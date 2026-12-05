@@ -1,0 +1,42 @@
+seed: 42
+
+data:
+  # "synthetic_fixture" generates a small reproducible multiview dataset locally.
+  # "co3d" loads a CO3D-style directory (see data/README.md).
+  source: synthetic_fixture
+  synthetic_fixture:
+    out_dir: data/synthetic_multiview
+    num_objects: 24
+    views_per_object: 8
+    image_size: 224
+    backgrounds: ["indoor", "outdoor", "plain"]
+  co3d:
+    root: data/co3d_subset
+    categories: ["backpack", "toycar", "chair"]
+    max_objects_per_category: 20
+    max_frames_per_object: 12
+
+splits:
+  dev_object_ratio: 0.25
+  gallery_views_per_object: 2
+  query_views_per_object: 2
+  min_view_gap_degrees: 30
+  seed: 42
+
+model:
+  # options: resnet18, dinov2_vits14, dinov2_vitb14, siglip_base_patch16_224 (requires timm/transformers)
+  name: resnet18
+  device: cpu
+  batch_size: 16
+
+retrieval:
+  normalize: true
+  metric: cosine
+
+evaluation:
+  ks: [1, 5]
+  viewpoint_bins: ["0-30", "30-60", "60-90", "90+"]
+
+experiment:
+  name: default
+  output_dir: experiments
