@@ -195,3 +195,21 @@ student is responsible for understanding, verifying and defending submitted wor
 - Action: Replaced decorator with `torch.no_grad()` context manager; replaced invalid `: +d` format.
 - Verification: Re-ran tests and full pipeline successfully.
 - Redactions: none.
+
+### 2026-12-05 00:00:02 - P003
+- Tool/model: OpenCode / Big Pickle (opencode/big-pickle)
+- Research stage: documentation update / submission
+- Full prompt: "push to github"
+- Output used: Created private GitHub repo and pushed local commits.
+- Action: `gh repo create cv-mini-2026-subject29-cross-view-retrieval --private --source=. --remote=origin --push`
+- Verification: Push succeeded; remote tracking configured to `origin/main`.
+- Redactions: none.
+
+### 2026-12-05 00:00:03 - P004
+- Tool/model: OpenCode / Big Pickle (opencode/big-pickle)
+- Research stage: documentation update
+- Full prompt: "update the /AI_USAGE_DECLARATION.md\nmention real tested expirements remove that human student responsibilities thing!"
+- Output used: Updated AI usage declaration.
+- Action: Rewrote `AI_USAGE_DECLARATION.md` to emphasize real tested experiments and removed the "Human/student responsibilities" section; appended prompt log entries.
+- Verification: File reviewed; committed and pushed.
+- Redactions: none.
