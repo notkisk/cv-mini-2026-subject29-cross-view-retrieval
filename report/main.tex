@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{xcolor}
+\title{Cross-View Object Retrieval with Frozen Vision Foundation Models\\
+\large Computer Vision Mini-Research Project (Subject 29)}
+\author{Student ID: \texttt{<STUDENT\_ID>}\\Supervisor: \texttt{<SUPERVISOR>}\\Repository: \texttt{cv-mini-2026-studentID-topic}\\Commit: \texttt{f287e2f} (evaluation) / final submission: see \texttt{git log -1 --format=\%H}}
+\date{2026-12-05}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This mini-project studies cross-view object retrieval: given a query image of an object, can a system retrieve the same physical object from a gallery captured under different viewpoints? We compare frozen-encoder baselines (whole-image cosine retrieval and center-crop retrieval) with a proposed foreground-aware multi-view descriptor that segments the object region and averages descriptors across multiple gallery views. Because CO3D requires authorized access and was not downloaded in this execution environment, the committed numerical results are from an executed, deterministic synthetic multiview fixture used to validate the pipeline end-to-end; CO3D is documented as the target benchmark with access instructions. On the synthetic fixture (18 held-out test objects, 36 queries), the frozen ResNet18 whole-image baseline achieved Recall@1 0.806 and mAP 0.758, center-crop achieved Recall@1 0.917 and mAP 0.880, and the proposed foreground-masked multi-view mean descriptor achieved Recall@1 0.889 and mAP 0.944. The results support the hypothesis that background suppression and gallery-view aggregation can improve ranking quality (mAP), but the small synthetic test set shows a Recall@1 trade-off versus center-crop and does not establish real CO3D performance.
+\end{abstract}
+
+\section{Introduction}
+Viewpoint change is a common failure mode for visual recognition and retrieval. A useful retrieval system should match the same physical object across different camera angles, not merely similar backgrounds. This project asks a narrow question: \emph{Can foreground-aware embeddings from a frozen vision encoder retrieve the same physical object across substantially different viewpoints?}
+
+The contribution is a reproducible evaluation pipeline for this question. We implement object-disjoint splits, two baselines, one proposed foreground-aware multi-view method, mandatory ablations, and a transparent report of executed results. The target benchmark is CO3D \cite{reizenstein2021co3d}, which provides multiview object captures; ObjectNet \cite{barbu2019objectnet} is used as a comparison reference for viewpoint-robust recognition but is not an instance-retrieval benchmark.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*]
+  \item A deterministic object-disjoint gallery/query split protocol with viewpoint-gap control.
+  \item Two frozen-encoder baselines and a foreground-aware multi-view aggregation method.
+  \item Executed synthetic-fixture results, ablations, plots, case studies, and a CO3D-ready data manifest/protocol.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{CO3D.} CO3D \cite{reizenstein2021co3d} contains multiview videos of common objects across many categories and is designed for 3D reconstruction and view-dependent object understanding. It is relevant because it provides object identities observed from multiple viewpoints. It is not, by itself, an instance-retrieval leaderboard; using it for retrieval requires defining gallery/query splits and metrics.
+
+\paragraph{ObjectNet.} ObjectNet \cite{barbu2019objectnet} evaluates recognition robustness under real-world controls such as viewpoint, rotation, and background. It is useful as evidence that viewpoint shift harms recognition, but it does not provide same-object multiview gallery/query pairs for instance retrieval.
+
+\paragraph{VGGT.} VGGT \cite{wang2025vggt} is a feed-forward transformer for multi-view geometry prediction (cameras, point maps, tracks, etc.). It is a \emph{model paper}, not a retrieval benchmark. We cite it as the principal reading for multi-view geometry grounding; we do not treat its geometry metrics as retrieval evidence.
+
+\paragraph{Frozen visual features.} DINO/DINOv2 \cite{caron2021dino,oquab2023dinov2} and SigLIP \cite{zhai2023siglip} provide strong pretrained visual representations. The project scope asks for a frozen DINO-family or SigLIP-family encoder. The executed run uses frozen ResNet18 \cite{he2016resnet} as a lightweight available frozen encoder; the code supports DINOv2/SigLIP paths.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Three-paper comparison (role-aware).}
+\begin{tabular}{p{2.2cm}p{2.3cm}p{2.2cm}p{2.2cm}p{2.2cm}p{2.0cm}}
+\toprule
+Work & Task & Data/annotations & Baseline/split & Metric & Limitation \\
+\midrule
+CO3D \cite{reizenstein2021co3d} & Multiview object reconstruction / view-dependent understanding & Multiview object videos; camera/geometry-related annotations & Reconstruction baselines; category/task splits & Task-dependent reconstruction/view metrics & Not an instance-retrieval benchmark \\
+ObjectNet \cite{barbu2019objectnet} & Recognition robustness under controls & Class labels with viewpoint/rotation/background controls & ImageNet-trained classifiers; test-style evaluation & Top-1/Top-5 accuracy & No same-object gallery/query retrieval protocol \\
+VGGT \cite{wang2025vggt} & Multi-view geometry prediction & Geometry/camera-annotated multi-view datasets & Geometry baselines per task & Pose/depth/reconstruction metrics & Model paper; not retrieval evidence \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+\subsection{Dataset provenance and executed fixture}
+The target dataset is CO3D \cite{reizenstein2021co3d}. This repository does not redistribute CO3D and includes a data-access manifest (\texttt{data/README.md}, \texttt{docs/data\_sources.csv}) with official URL, license/terms note, and access date. Because CO3D was not downloaded in this environment, we executed the pipeline on a deterministic synthetic multiview fixture generated locally by \texttt{scripts/download\_data.py}. The fixture contains 24 object identities, 8 views per object (192 images total), with controlled viewpoint angle, background, and lighting variation. The fixture is license-clean and reproducible but is not a substitute for CO3D.
+
+\subsection{Splits and leakage control}
+Objects are split object-disjoint into dev/test (6/18 objects). For each object, views are assigned gallery/query roles with different frames and a minimum viewpoint-gap constraint. This prevents the same frame from appearing in both gallery and query and avoids claiming generalization from object-overlapping splits. The committed split manifests are in \texttt{data/splits/}.
+
+\subsection{Preprocessing and frozen encoder}
+Images are resized to $224\times224$. The frozen encoder is ResNet18 \cite{he2016resnet} pretrained on ImageNet; the classification head is removed and global features are L2-normalized for cosine retrieval. The code also implements DINOv2 loading via \texttt{torch.hub} and a SigLIP path.
+
+\subsection{Baselines}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Whole-image}: embed the full image and rank gallery items by cosine similarity.
+  \item \textbf{Center-crop}: crop the central 70\% before embedding.
+\end{itemize}
+
+\subsection{Proposed method}
+The proposed method computes \textbf{segmented-foreground descriptors across multiple gallery views}. For each image, a foreground mask is applied (synthetic fixture masks; real-image fallback uses GrabCut/ellipse heuristic in code). Foreground-masked embeddings are computed for each gallery view of an object and averaged into one object descriptor. Queries are also foreground-masked. Similarity is cosine.
+
+\subsection{Evaluation protocol}
+Primary metrics are Recall@1, Recall@5, and mAP over 36 test queries and 36 gallery frames (18 gallery objects after aggregation in proposed method). We also report Recall@1/mAP by viewpoint-gap bin, where gap is the minimum absolute angle difference between a query and same-object gallery views.
+
+\section{Results and Analysis}
+\subsection{Main comparison}
+Table~\ref{tab:main} reports the executed synthetic-fixture comparison. Center-crop improves over whole-image, confirming that background reduction helps. The proposed foreground-masked multi-view mean descriptor has lower Recall@1 than center-crop (0.889 vs. 0.917) but higher mAP (0.944 vs. 0.880), meaning correct matches are ranked more consistently across the list even when top-1 is occasionally wrong.
+
+\begin{table}[H]
+\centering
+\caption{Main comparison on synthetic fixture (executed).}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Method & R@1 & R@5 & mAP & Gallery entries \\
+\midrule
+Whole-image baseline & 0.806 & 1.000 & 0.758 & 36 \\
+Center-crop baseline & 0.917 & 1.000 & 0.880 & 36 \\
+Proposed: FG mask + multi-view mean & 0.889 & 1.000 & 0.944 & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/main_comparison.png}
+\caption{Main comparison on the executed synthetic fixture.}
+\end{figure}
+
+\subsection{Viewpoint-gap analysis}
+Table~\ref{tab:gap} shows performance by viewpoint gap. No query fell in 0--30 degrees because the split enforces a minimum gap. The proposed method achieves the best mAP in all non-empty bins and perfect retrieval in the 90+ bin on this small test set; however, its 60--90 degree Recall@1 matches whole-image and is below center-crop, indicating a top-1 sensitivity in that bin.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Recall@1 / mAP by viewpoint gap bin (executed). Empty bin shown as --.}
+\label{tab:gap}
+\begin{tabular}{lcccc}
+\toprule
+Method & 0--30 & 30--60 & 60--90 & 90+ \\
+\midrule
+Whole-image & -- & 0.727 / 0.733 & 0.842 / 0.766 & 0.833 / 0.778 \\
+Center-crop & -- & 0.909 / 0.902 & 0.895 / 0.856 & 1.000 / 0.917 \\
+Proposed FG+MV & -- & 0.909 / 0.955 & 0.842 / 0.921 & 1.000 / 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/recall_vs_viewpoint_gap.png}
+\caption{Recall@1 versus viewpoint-gap bin.}
+\end{figure}
+
+\subsection{Ablations}
+\paragraph{Background removal.} Foreground masking/cropping improves over whole-image (Table~\ref{tab:bg}), supporting the hypothesis that background is a distractor.
+
+\begin{table}[H]
+\centering
+\caption{Background-removal ablation (executed).}
+\label{tab:bg}
+\begin{tabular}{lccc}
+\toprule
+Setting & R@1 & R@5 & mAP \\
+\midrule
+Whole image & 0.806 & 1.000 & 0.758 \\
+Center crop & 0.917 & 1.000 & 0.880 \\
+Foreground mask & 0.944 & 1.000 & 0.900 \\
+Foreground crop & 0.944 & 1.000 & 0.949 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Gallery views per object.} Increasing gallery views to 4 gives the best result (R@1 0.972, mAP 0.986). The 2--3 view settings are slightly below 1 view in Recall@1 on this small test set, which indicates small-sample variability rather than a monotonic law.
+
+\begin{table}[H]
+\centering
+\caption{Gallery-views-per-object ablation (executed).}
+\label{tab:gvo}
+\begin{tabular}{lccc}
+\toprule
+Gallery views/object & R@1 & R@5 & mAP \\
+\midrule
+1 view & 0.917 & 1.000 & 0.947 \\
+2 views & 0.889 & 1.000 & 0.932 \\
+3 views & 0.889 & 1.000 & 0.944 \\
+4 views & 0.972 & 1.000 & 0.986 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lighting variation.} Lighting subsets are small (9--14 queries). Dim-light queries were perfect in this run, while normal/bright were lower (Table~\ref{tab:light}). This should be interpreted as a small-sample observation, not a general claim.
+
+\begin{table}[H]
+\centering
+\caption{Lighting-variation ablation (executed).}
+\label{tab:light}
+\begin{tabular}{lcccc}
+\toprule
+Lighting & Queries & R@1 & R@5 & mAP \\
+\midrule
+Normal & 14 & 0.857 & 1.000 & 0.929 \\
+Bright & 13 & 0.846 & 1.000 & 0.923 \\
+Dim & 9 & 1.000 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/ablation_background_removal.png}
+\includegraphics[width=0.48\linewidth]{figures/ablation_gallery_views_per_object.png}\\
+\includegraphics[width=0.48\linewidth]{figures/ablation_lighting_variation.png}
+\caption{Ablation plots from executed runs.}
+\end{figure}
+
+\subsection{Failure cases}
+Case studies are saved in \texttt{experiments/case\_studies.md}. Typical failures occur when viewpoint changes substantially and background or silhouette cues differ; the proposed method reduces but does not eliminate these errors. Because the fixture uses synthetic masks, real CO3D failures would also include segmentation errors.
+
+\section{Discussion and Limitations}
+The executed evidence supports a narrow conclusion: on the synthetic fixture, foreground-aware descriptors and multi-view gallery aggregation improve mAP over whole-image retrieval. The main limitation is external validity: no real CO3D run was executed here, and CO3D has real textures, occlusions, pose variation, and annotation noise not captured by the fixture. The executed encoder is ResNet18, not DINOv2/SigLIP; the code supports those backbones but they were not run. The test set is small (36 queries), so rank changes of one or two queries move Recall@1 noticeably. We do not claim state-of-the-art performance or CO3D benchmark results.
+
+\paragraph{Ethics and licensing.} CO3D and ObjectNet are not redistributed. Their licenses/terms must be reviewed before use. The synthetic fixture contains no personal or third-party media.
+
+\section{Conclusion}
+This project implemented the requested cross-view retrieval pipeline and executed it end-to-end on a reproducible synthetic fixture. The evidence answers the research question cautiously: foreground-aware frozen embeddings can improve same-object cross-view retrieval over whole-image embeddings in this controlled setting, especially in ranking quality (mAP), but the effect is not uniformly positive for top-1 and must be validated on authorized CO3D sequences with a DINO/SigLIP backbone before making a stronger claim.
+
+\section*{Reproducibility}
+Run from repository root:
+\begin{verbatim}
+.venv/bin/python scripts/download_data.py --config configs/experiment.yaml
+.venv/bin/python scripts/prepare_splits.py --config configs/experiment.yaml
+.venv/bin/python scripts/run_baselines.py --config configs/experiment.yaml
+.venv/bin/python scripts/run_proposed.py --config configs/experiment.yaml
+.venv/bin/python scripts/run_ablations.py --config configs/experiment.yaml
+.venv/bin/python scripts/evaluate.py --config configs/experiment.yaml
+\end{verbatim}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
