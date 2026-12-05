@@ -213,3 +213,12 @@ student is responsible for understanding, verifying and defending submitted wor
 - Action: Rewrote `AI_USAGE_DECLARATION.md` to emphasize real tested experiments and removed the "Human/student responsibilities" section; appended prompt log entries.
 - Verification: File reviewed; committed and pushed.
 - Redactions: none.
+
+### 2026-12-05 00:00:04 - P005
+- Tool/model: OpenCode / Big Pickle (opencode/big-pickle)
+- Research stage: documentation/finalization
+- Full prompt: "ok now add our names, students haithem bekkari + yahia hassan, supervisor is naoui mohammed anouar\nmake sure its mentioned on all places it should be at like the report"
+- Output used: Updated names in report, README, and slides.
+- Action: Updated `report/main.tex` author/supervisor/repo fields and recompiled `report/main.pdf`; updated `README.md`; regenerated `presentation/final_slides.pdf`; appended prompt log.
+- Verification: LaTeX compiled successfully; checked for remaining placeholders.
+- Redactions: none.

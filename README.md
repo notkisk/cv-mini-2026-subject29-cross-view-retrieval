@@ -1,4 +1,7 @@
-# cv-mini-2026-studentID-topic (Subject 29)
+# cv-mini-2026-subject29-cross-view-retrieval (Subject 29)
+
+**Students:** Haithem Bekkari, Yahia Hassan  
+**Supervisor:** Naoui Mohammed Anouar
 
 ## Cross-View Object Retrieval with Frozen Vision Foundation Models
 
@@ -28,7 +31,7 @@ Notes:
 ## Exact reproducible run command (synthetic fixture, executed)
 
 ```bash
-cd /path/to/cv-mini-2026-studentID-topic
+cd /path/to/cv-mini-2026-subject29-cross-view-retrieval
 .venv/bin/python scripts/download_data.py --config configs/experiment.yaml && \
 .venv/bin/python scripts/prepare_splits.py --config configs/experiment.yaml && \
 .venv/bin/python scripts/run_baselines.py --config configs/experiment.yaml && \
