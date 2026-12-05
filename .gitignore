@@ -19,3 +19,13 @@ data/co3d/
 *.pth
 *.pt
 *.ckpt
+
+# LaTeX build artifacts
+report/main.aux
+report/main.bbl
+report/main.blg
+report/main.fdb_latexmk
+report/main.fls
+report/main.log
+report/main.out
+report/main.synctex.gz
