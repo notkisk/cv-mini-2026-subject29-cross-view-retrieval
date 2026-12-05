@@ -1,0 +1,2 @@
+proposed_fg_multiview_mean: Recall@1=0.8889 Recall@5=1.0000 mAP=0.9444
+Results written to /home/nnul/Projects/mini_project_research/experiments/results.csv

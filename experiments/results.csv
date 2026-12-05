@@ -1,0 +1,4 @@
+experiment,encoder,mode,gallery_agg,num_queries,num_gallery_entries,Recall@1,Recall@5,mAP
+baseline_whole_image,resnet18,whole,none,36,36,0.8055555555555556,1.0,0.7577080327080327
+baseline_center_crop,resnet18,center_crop,none,36,36,0.9166666666666666,1.0,0.8800925925925926
+proposed_fg_multiview_mean,resnet18,foreground_mask,mean,36,18,0.8888888888888888,1.0,0.9444444444444444

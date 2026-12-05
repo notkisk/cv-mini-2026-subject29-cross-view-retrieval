@@ -1,0 +1,12 @@
+Ablations written to /home/nnul/Projects/mini_project_research/experiments/ablation.csv
+  [background_removal] whole_image: R@1=0.8056 R@5=1.0000 mAP=0.7577
+  [background_removal] center_crop: R@1=0.9167 R@5=1.0000 mAP=0.8801
+  [background_removal] foreground_mask: R@1=0.9444 R@5=1.0000 mAP=0.8996
+  [background_removal] foreground_crop: R@1=0.9444 R@5=1.0000 mAP=0.9486
+  [gallery_views_per_object] 1_views: R@1=0.9167 R@5=1.0000 mAP=0.9468
+  [gallery_views_per_object] 2_views: R@1=0.8889 R@5=1.0000 mAP=0.9315
+  [gallery_views_per_object] 3_views: R@1=0.8889 R@5=1.0000 mAP=0.9444
+  [gallery_views_per_object] 4_views: R@1=0.9722 R@5=1.0000 mAP=0.9861
+  [lighting_variation] normal: R@1=0.8571 R@5=1.0000 mAP=0.9286
+  [lighting_variation] bright: R@1=0.8462 R@5=1.0000 mAP=0.9231
+  [lighting_variation] dim: R@1=1.0000 R@5=1.0000 mAP=1.0000

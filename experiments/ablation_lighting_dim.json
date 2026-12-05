@@ -1,0 +1,190 @@
+{
+  "name": "ablation_lighting_dim",
+  "mode": "foreground_mask",
+  "gallery_agg": "mean",
+  "encoder": "resnet18",
+  "normalize": true,
+  "metrics": {
+    "Recall@1": 1.0,
+    "Recall@5": 1.0,
+    "mAP": 1.0,
+    "num_queries": 9,
+    "num_gallery_entries": 18
+  },
+  "by_viewpoint_gap": [
+    {
+      "gap_bin": "0-30",
+      "count": 0,
+      "Recall@1": null,
+      "Recall@5": null,
+      "mAP": null
+    },
+    {
+      "gap_bin": "30-60",
+      "count": 2,
+      "Recall@1": 1.0,
+      "Recall@5": 1.0,
+      "mAP": 1.0
+    },
+    {
+      "gap_bin": "60-90",
+      "count": 4,
+      "Recall@1": 1.0,
+      "Recall@5": 1.0,
+      "mAP": 1.0
+    },
+    {
+      "gap_bin": "90+",
+      "count": 3,
+      "Recall@1": 1.0,
+      "Recall@5": 1.0,
+      "mAP": 1.0
+    }
+  ],
+  "per_query": [
+    {
+      "query_object": "obj_016",
+      "query_frame": "view_02_angm50",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_016/view_02_angm50.jpg",
+      "query_angle": -50.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_016",
+        "obj_008",
+        "obj_020",
+        "obj_004",
+        "obj_012"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    },
+    {
+      "query_object": "obj_001",
+      "query_frame": "view_05_angp50",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_001/view_05_angp50.jpg",
+      "query_angle": 50.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_001",
+        "obj_017",
+        "obj_021",
+        "obj_009",
+        "obj_004"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    },
+    {
+      "query_object": "obj_021",
+      "query_frame": "view_05_angm70",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_021/view_05_angm70.jpg",
+      "query_angle": -70.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_021",
+        "obj_017",
+        "obj_001",
+        "obj_009",
+        "obj_011"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    },
+    {
+      "query_object": "obj_006",
+      "query_frame": "view_02_angm70",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_006/view_02_angm70.jpg",
+      "query_angle": -70.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_006",
+        "obj_014",
+        "obj_022",
+        "obj_002",
+        "obj_019"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    },
+    {
+      "query_object": "obj_004",
+      "query_frame": "view_05_angm70",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_004/view_05_angm70.jpg",
+      "query_angle": -70.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_004",
+        "obj_012",
+        "obj_020",
+        "obj_008",
+        "obj_016"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    },
+    {
+      "query_object": "obj_007",
+      "query_frame": "view_02_angp50",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_007/view_02_angp50.jpg",
+      "query_angle": 50.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_007",
+        "obj_019",
+        "obj_011",
+        "obj_003",
+        "obj_020"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    },
+    {
+      "query_object": "obj_008",
+      "query_frame": "view_05_angm70",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_008/view_05_angm70.jpg",
+      "query_angle": -70.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_008",
+        "obj_016",
+        "obj_012",
+        "obj_020",
+        "obj_000"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    },
+    {
+      "query_object": "obj_003",
+      "query_frame": "view_02_angm70",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_003/view_02_angm70.jpg",
+      "query_angle": -70.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_003",
+        "obj_019",
+        "obj_011",
+        "obj_008",
+        "obj_000"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    },
+    {
+      "query_object": "obj_020",
+      "query_frame": "view_02_angm50",
+      "query_path": "/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_020/view_02_angm50.jpg",
+      "query_angle": -50.0,
+      "query_lighting": "dim",
+      "top5_pred_object_ids": [
+        "obj_020",
+        "obj_012",
+        "obj_004",
+        "obj_016",
+        "obj_008"
+      ],
+      "correct_at_1": true,
+      "correct_at_5": true
+    }
+  ]
+}

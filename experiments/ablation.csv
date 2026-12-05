@@ -1,0 +1,12 @@
+ablation,setting,experiment,encoder,mode,gallery_agg,num_queries,num_gallery_entries,Recall@1,Recall@5,mAP
+background_removal,whole_image,ablation_bg_whole_image,resnet18,whole,none,36,36,0.8055555555555556,1.0,0.7577080327080327
+background_removal,center_crop,ablation_bg_center_crop,resnet18,center_crop,none,36,36,0.9166666666666666,1.0,0.8800925925925926
+background_removal,foreground_mask,ablation_bg_foreground_mask,resnet18,foreground_mask,none,36,36,0.9444444444444444,1.0,0.8996235246235246
+background_removal,foreground_crop,ablation_bg_foreground_crop,resnet18,foreground_crop,none,36,36,0.9444444444444444,1.0,0.9486111111111111
+gallery_views_per_object,1_views,ablation_gvo_1,resnet18,foreground_mask,mean,36,18,0.9166666666666666,1.0,0.9467592592592591
+gallery_views_per_object,2_views,ablation_gvo_2,resnet18,foreground_mask,mean,36,18,0.8888888888888888,1.0,0.9314814814814815
+gallery_views_per_object,3_views,ablation_gvo_3,resnet18,foreground_mask,mean,36,18,0.8888888888888888,1.0,0.9444444444444444
+gallery_views_per_object,4_views,ablation_gvo_4,resnet18,foreground_mask,mean,36,18,0.9722222222222222,1.0,0.9861111111111112
+lighting_variation,normal,ablation_lighting_normal,resnet18,foreground_mask,mean,14,18,0.8571428571428571,1.0,0.9285714285714286
+lighting_variation,bright,ablation_lighting_bright,resnet18,foreground_mask,mean,13,18,0.8461538461538461,1.0,0.9230769230769231
+lighting_variation,dim,ablation_lighting_dim,resnet18,foreground_mask,mean,9,18,1.0,1.0,1.0
