@@ -1,0 +1,13 @@
+object_id,frame_id,path,view_angle,lighting,background,split_group,role
+obj_015,view_06_angp30,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_015/view_06_angp30.jpg,30.0,normal,indoor,dev,gallery
+obj_015,view_07_angp50,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_015/view_07_angp50.jpg,50.0,bright,outdoor,dev,gallery
+obj_005,view_07_angm30,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_005/view_07_angm30.jpg,-30.0,bright,indoor,dev,gallery
+obj_005,view_03_angp10,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_005/view_03_angp10.jpg,10.0,normal,plain,dev,gallery
+obj_018,view_02_angm50,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_018/view_02_angm50.jpg,-50.0,dim,plain,dev,gallery
+obj_018,view_00_angp10,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_018/view_00_angp10.jpg,10.0,normal,indoor,dev,gallery
+obj_023,view_04_angm70,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_023/view_04_angm70.jpg,-70.0,bright,indoor,dev,gallery
+obj_023,view_07_angm30,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_023/view_07_angm30.jpg,-30.0,bright,indoor,dev,gallery
+obj_013,view_03_angm10,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_013/view_03_angm10.jpg,-10.0,normal,outdoor,dev,gallery
+obj_013,view_05_angp70,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_013/view_05_angp70.jpg,70.0,dim,indoor,dev,gallery
+obj_010,view_00_angp10,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_010/view_00_angp10.jpg,10.0,normal,outdoor,dev,gallery
+obj_010,view_03_angp30,/home/nnul/Projects/mini_project_research/data/synthetic_multiview/obj_010/view_03_angp30.jpg,30.0,normal,outdoor,dev,gallery
